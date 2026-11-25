@@ -185,3 +185,29 @@ The output file is inference.txt.
 ```
 
 After inference is completed, run the ./KERAG-R/train+inference/evaluation.ipynb script to process the data and calculate the metrics.
+
+## 7. Baseline Implementations
+
+To facilitate the reproducibility of our experimental results, we follow publicly available implementations to reproduce the ten baseline models evaluated in our paper.
+
+### MF, LightGCN, MixGCF, SASRec, BERT4Rec and CL4SRec
+
+We follow the implementation and evaluation approach provided in the RecRanker repository, which builds upon the SELFRec framework, to reproduce the recommendation performance of these six baseline models.
+
+### CKE and KGAT
+
+We follow the publicly available KGAT repository to reproduce the recommendation performance of CKE and KGAT.
+
+### P5
+
+We follow the publicly available OpenP5 repository to reproduce the recommendation performance of P5.
+
+### RecRanker
+
+We follow the original RecRanker repository to reproduce its recommendation performance.
+
+### Hyperparameter Configurations
+
+The hyperparameter configuration files for the corresponding baseline models are provided in the ./KERAG-R/conf/ directory.
+
+These configuration files record the hyperparameter settings used in our experiments to reproduce the baseline results reported in the paper.
