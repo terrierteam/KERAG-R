@@ -206,8 +206,12 @@ We follow the publicly available OpenP5 repository to reproduce the recommendati
 
 We follow the original RecRanker repository to reproduce its recommendation performance.
 
-### Hyperparameter Configurations
+### Hyperparameter Configurations and Tuning Strategy
 
-The hyperparameter configuration files for the corresponding baseline models are provided in the ./KERAG-R/conf/ directory.
+The hyperparameter configuration files for the corresponding baseline models are provided in the `./KERAG-R/conf/` directory. These files contain the dataset-specific configurations used to reproduce the baseline results reported in the paper.
 
-These configuration files record the hyperparameter settings used in our experiments to reproduce the baseline results reported in the paper.
+For each baseline, we tune the model separately on each dataset (ML-1M, ML-10M, and Amazon-Book) and select the configuration that achieves the best performance on the validation set. The corresponding test-set performance is then reported using the selected configuration. Therefore, the hyperparameters used for a given baseline may differ across datasets.
+
+For hyperparameters that are shared across different models and can be directly aligned, such as batch size and embedding dimension, we keep their values consistent where applicable to provide comparable experimental conditions. Other model-specific hyperparameters are tuned independently for each dataset.
+
+Unless otherwise stated, model selection is performed on the validation set, and the reported test results are obtained using the configuration selected according to validation performance. The configuration files provided in this repository record the final hyperparameter settings used for each baseline–dataset combination.
